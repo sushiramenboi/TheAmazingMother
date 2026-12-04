@@ -1,6 +1,8 @@
 const form = document.querySelector("[data-booking-form]");
 const dateInput = document.querySelector("[data-date]");
 const timezoneInput = document.querySelector("[data-timezone]");
+const mobileDock = document.querySelector("[data-mobile-dock]");
+const interestSection = document.querySelector("#interest");
 const year = document.querySelector("[data-year]");
 
 const today = new Date();
@@ -21,6 +23,17 @@ if (year) {
   year.textContent = String(today.getFullYear());
 }
 
+if (mobileDock && interestSection && "IntersectionObserver" in window) {
+  const dockObserver = new IntersectionObserver(
+    ([entry]) => {
+      mobileDock.classList.toggle("is-hidden", entry.isIntersecting);
+    },
+    { threshold: 0.08 },
+  );
+
+  dockObserver.observe(interestSection);
+}
+
 if (form) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -32,7 +45,7 @@ if (form) {
     if (endpoint.includes("YOUR_FORM_ID")) {
       status.dataset.state = "error";
       status.textContent =
-        "The form is ready, but the email service still needs its Formspree form ID.";
+        "The request form still needs Astraea’s Formspree form ID before it can send email.";
       return;
     }
 
@@ -61,10 +74,10 @@ if (form) {
     } catch (error) {
       status.dataset.state = "error";
       status.textContent =
-        "Something went wrong. Please try again, or contact Astraea directly by email.";
+        "Something went wrong. Please try again in a moment.";
     } finally {
       submitButton.disabled = false;
-      submitButton.textContent = "Request this call";
+      submitButton.textContent = "Request a free call";
     }
   });
 }
