@@ -262,7 +262,7 @@ h1 em {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 37%;
+  object-position: center;
 }
 
 .photo-label {
@@ -548,11 +548,11 @@ h1 em {
 
 .meet-photo {
   overflow: hidden;
-  width: min(16rem, 72vw);
-  aspect-ratio: 1;
+  width: min(18rem, 80vw);
+  aspect-ratio: 4 / 5;
   margin-inline: auto;
   border: 0.65rem solid var(--sage-100);
-  border-radius: 50%;
+  border-radius: 9rem 9rem 1.5rem 1.5rem;
   box-shadow: var(--shadow);
 }
 
@@ -560,6 +560,7 @@ h1 em {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 .meet-copy {
